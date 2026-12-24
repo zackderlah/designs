@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SMITH Diesel Fitting website designs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#d9dbde;color:#15171c;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#15171c;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px 24px}
+h1{font-size:17px;font-weight:600;margin:0 auto 0 0}h1 span{display:block;font-weight:400;font-size:14px;color:#c3c7cf}
+header div{display:flex;gap:4px}
+button{font:inherit;color:#fff;background:none;border:1px solid transparent;border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:#8a8f99}button[aria-pressed=true]{background:#fff;color:#15171c}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+main{padding:28px 24px 64px}img{display:block;margin:auto;max-width:100%;height:auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.desktop{width:1440px}.tablet{width:768px}.phone{width:390px}
+@media(max-width:640px){header{padding:10px 12px;gap:4px 10px;position:static}h1{width:100%;margin-bottom:4px}button{padding:0 11px;border-color:#444954}main{padding:12px 0 40px}}
+</style></head><body>
+<header><h1>SMITH Diesel Fitting<span>Design preview, not the live website</span></h1>
+<div role="group" aria-label="Design"><button type="button" data-k="design" data-v="road">The road</button><button type="button" data-k="design" data-v="badge">The badge</button></div>
+<div role="group" aria-label="Page"><button type="button" data-k="page" data-v="home">Home</button><button type="button" data-k="page" data-v="contact">Contact</button></div>
+<div role="group" aria-label="Screen size"><button type="button" data-k="screen" data-v="desktop">Desktop</button><button type="button" data-k="screen" data-v="tablet">Tablet</button><button type="button" data-k="screen" data-v="phone">Phone</button></div>
+</header><main><img id="view" src="road-home-desktop.jpg" class="desktop" alt=""></main>
+<script>{
+const designs = ["road","badge"], now = { design: designs[0], page: 'home', screen: innerWidth < 640 ? 'phone' : 'desktop' };
+const view = document.getElementById('view'), fromLink = () => { const h = location.hash.slice(1); if (designs.includes(h)) now.design = h; };
+function show() { view.src = now.design + '-' + now.page + '-' + now.screen + '.jpg'; view.className = now.screen; view.alt = [now.design, now.page, now.screen].join(', '); for (const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed', String(now[b.dataset.k] === b.dataset.v)); }
+for (const b of document.querySelectorAll('button')) b.addEventListener('click', () => { now[b.dataset.k] = b.dataset.v; if (b.dataset.k === 'design') history.replaceState(null, '', '#' + now.design); show(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { fromLink(); show(); }); fromLink(); show();
+}</script></body></html>
